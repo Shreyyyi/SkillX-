@@ -123,6 +123,25 @@ const sampleUsers = [
     }
 ];
 
+window.viewUserProfile = function (userId) {
+  const user = sampleUsers.find(u => u.id === userId);
+  if (!user) return;
+
+  document.getElementById("profileName").innerText = user.name;
+  document.getElementById("profileYear").innerText = `Year: ${user.year}`;
+  document.getElementById("profileBio").innerText = user.bio;
+  document.getElementById("profileCredits").innerText = user.credits;
+  document.getElementById("profileRating").innerText = user.rating;
+
+  document.getElementById("profileModal").classList.remove("hidden");
+};
+
+function closeProfile() {
+  document.getElementById("profileModal").classList.add("hidden");
+}
+
+
+
 // Initialize data from localStorage or use sample data
 function initializeData() {
     const savedUsers = localStorage.getItem('skillswap_users');
@@ -614,13 +633,21 @@ function loadBrowseSkills() {
                 <button class="btn btn-primary" onclick='sendRequest(${skill.user.id}, "${skill.name}", event)'>
                     Request Exchange
                 </button>
-                <button class="btn btn-secondary" onclick='viewUserProfile(${skill.user.id}, event)'>
+                <button class="btn btn-secondary" onclick='viewUserProfile(${skill.user.id})'>
                     View Profile
                 </button>
             </div>
         </div>
     `).join('');
 }
+function viewUserProfile(userId) {
+  // temporary test
+  console.log("Viewing profile of user:", userId);
+
+  // redirect to profile page
+  window.location.href = `profile.html?id=${userId}`;
+}
+
 
 function showSkillDetails(skill) {
     const modal = document.getElementById('skillModal');

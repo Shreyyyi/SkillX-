@@ -1436,3 +1436,28 @@ media (max-width: 768px) {
 .team-meet{
     margin-top: var(--spacing-2xl);
 }
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: #121826;
+  padding: 24px;
+  border-radius: 16px;
+  color: white;
+  width: 320px;
+}
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 22px;
+}
+
